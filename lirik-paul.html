@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lirik Lagu Paul - 10 Menit</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Animated background particles */
+    .particles {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .particle {
+      position: absolute;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 50%;
+      animation: float 15s infinite ease-in-out;
+    }
+
+    @keyframes float {
+      0%, 100% {
+        transform: translateY(0) translateX(0);
+        opacity: 0;
+      }
+      10% {
+        opacity: 1;
+      }
+      90% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-100vh) translateX(50px);
+        opacity: 0;
+      }
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 40px 20px;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 30px;
+      animation: fadeInDown 1s ease;
+    }
+
+    .header h1 {
+      color: #fff;
+      font-size: 3em;
+      font-weight: 700;
+      text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.3);
+      margin-bottom: 10px;
+    }
+
+    .header p {
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 1.2em;
+      font-weight: 300;
+    }
+
+    .music-player {
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 20px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+      animation: fadeIn 1s ease 0.3s both;
+    }
+
+    .player-controls {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .play-btn {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border: none;
+      color: white;
+      font-size: 20px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.3s ease;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    .play-btn:hover {
+      transform: scale(1.1);
+    }
+
+    .play-btn:active {
+      transform: scale(0.95);
+    }
+
+    .time-display {
+      color: white;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .progress-bar {
+      flex: 1;
+      height: 6px;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 10px;
+      overflow: hidden;
+      margin: 0 20px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #fff 0%, rgba(255, 255, 255, 0.8) 100%);
+      width: 0%;
+      transition: width 0.1s linear;
+      border-radius: 10px;
+    }
+
+    .lyrics-container {
+      flex: 1;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 40px;
+      overflow: hidden;
+      position: relative;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+      animation: fadeIn 1s ease 0.6s both;
+    }
+
+    .lyrics-wrapper {
+      position: relative;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    .lyrics {
+      color: white;
+      font-size: 1.5em;
+      line-height: 2.2;
+      text-align: center;
+      font-weight: 300;
+      position: absolute;
+      width: 100%;
+      animation: scrollLyrics 600s linear infinite;
+      text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.3);
+    }
+
+    .lyrics.paused {
+      animation-play-state: paused;
+    }
+
+    .lyrics p {
+      margin-bottom: 30px;
+      opacity: 0.7;
+      transition: opacity 0.5s ease;
+    }
+
+    .lyrics p.highlight {
+      opacity: 1;
+      font-weight: 600;
+      font-size: 1.1em;
+      transform: scale(1.05);
+      transition: all 0.5s ease;
+    }
+
+    .lyrics .verse-title {
+      font-weight: 600;
+      color: #ffd700;
+      margin-top: 40px;
+      margin-bottom: 20px;
+      font-size: 1.2em;
+    }
+
+    @keyframes scrollLyrics {
+      0% {
+        transform: translateY(100%);
+      }
+      100% {
+        transform: translateY(-100%);
+      }
+    }
+
+    @keyframes fadeInDown {
+      from {
+        opacity: 0;
+        transform: translateY(-30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+
+    .gradient-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 100px;
+      background: linear-gradient(to bottom, rgba(102, 126, 234, 0.3), transparent);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .gradient-overlay-bottom {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 100px;
+      background: linear-gradient(to top, rgba(102, 126, 234, 0.3), transparent);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    @media (max-width: 768px) {
+      .header h1 {
+        font-size: 2em;
+      }
+      
+      .lyrics {
+        font-size: 1.2em;
+      }
+      
+      .lyrics-container {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Animated particles background -->
+  <div class="particles" id="particles"></div>
+
+  <div class="container">
+    <div class="header">
+      <h1>🎵 PAUL 🎵</h1>
+      <p>Lirik Lagu - 10 Menit</p>
+    </div>
+
+    <div class="music-player">
+      <div class="player-controls">
+        <button class="play-btn" id="playBtn">▶</button>
+        <span class="time-display" id="timeDisplay">0:00 / 10:00</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </div>
+
+    <div class="lyrics-container">
+      <div class="gradient-overlay"></div>
+      <div class="lyrics-wrapper">
+        <div class="lyrics" id="lyrics">
+          <p class="verse-title">[ INTRO ]</p>
+          <p>Paul, namamu terukir di hatiku</p>
+          <p>Seperti bintang di langit malam</p>
+          <p>Cahayamu menerangi jalanku</p>
+          <p>Dalam setiap langkah yang ku ambil</p>
+
+          <p class="verse-title">[ VERSE 1 ]</p>
+          <p>Di pagi hari saat mentari terbit</p>
+          <p>Ku ingat senyummu yang hangat</p>
+          <p>Paul, kau adalah inspirasiku</p>
+          <p>Dalam setiap mimpi yang ku rajut</p>
+          <p>Kau hadir dengan penuh makna</p>
+          <p>Membawa warna dalam hidupku</p>
+          <p>Seperti pelangi setelah hujan</p>
+          <p>Kau adalah keajaiban yang nyata</p>
+
+          <p class="verse-title">[ CHORUS ]</p>
+          <p>Paul, oh Paul</p>
+          <p>Namamu seperti melodi indah</p>
+          <p>Yang terus bergema di jiwaku</p>
+          <p>Paul, oh Paul</p>
+          <p>Kau adalah cahaya dalam gelap</p>
+          <p>Yang selalu membimbingku pulang</p>
+          <p>Ke tempat di mana hati ini tenang</p>
+          <p>Bersama kenangan tentangmu</p>
+
+          <p class="verse-title">[ VERSE 2 ]</p>
+          <p>Setiap kata yang kau ucapkan</p>
+          <p>Menjadi puisi dalam hidupku</p>
+          <p>Paul, kau mengajarkanku arti</p>
+          <p>Dari keberanian dan keteguhan</p>
+          <p>Dalam setiap badai yang datang</p>
+          <p>Kau adalah pelabuhan yang aman</p>
+          <p>Tempat aku berlabuh dan beristirahat</p>
+          <p>Dari lelahnya perjalanan hidup</p>
+
+          <p class="verse-title">[ BRIDGE ]</p>
+          <p>Waktu terus berlalu</p>
+          <p>Tapi kenangan tetap abadi</p>
+          <p>Paul, kau adalah bagian</p>
+          <p>Dari cerita hidupku yang indah</p>
+          <p>Seperti buku yang tak pernah usang</p>
+          <p>Selalu ku baca berulang kali</p>
+          <p>Karena setiap halaman</p>
+          <p>Penuh dengan kebahagiaan</p>
+
+          <p class="verse-title">[ CHORUS ]</p>
+          <p>Paul, oh Paul</p>
+          <p>Namamu seperti melodi indah</p>
+          <p>Yang terus bergema di jiwaku</p>
+          <p>Paul, oh Paul</p>
+          <p>Kau adalah cahaya dalam gelap</p>
+          <p>Yang selalu membimbingku pulang</p>
+          <p>Ke tempat di mana hati ini tenang</p>
+          <p>Bersama kenangan tentangmu</p>
+
+          <p class="verse-title">[ VERSE 3 ]</p>
+          <p>Di malam sunyi ketika bintang bersinar</p>
+          <p>Ku pandang langit dan ku lihat wajahmu</p>
+          <p>Paul, kau adalah bintang tercerah</p>
+          <p>Yang tak pernah padam dalam kegelapan</p>
+          <p>Setiap hembusan angin membawa namamu</p>
+          <p>Setiap tetes hujan menyanyikan lagumu</p>
+          <p>Alam semesta seakan berbisik</p>
+          <p>Tentang keindahan yang kau miliki</p>
+
+          <p class="verse-title">[ INTERLUDE ]</p>
+          <p>La la la la la...</p>
+          <p>Paul, Paul, Paul...</p>
+          <p>Namamu seperti doa</p>
+          <p>Yang selalu ku panjatkan</p>
+          <p>La la la la la...</p>
+          <p>Dalam setiap detik yang berlalu</p>
+
+          <p class="verse-title">[ VERSE 4 ]</p>
+          <p>Kau mengajarkanku tentang cinta</p>
+          <p>Yang tulus tanpa pamrih</p>
+          <p>Paul, kau adalah guru terbaik</p>
+          <p>Dalam pelajaran kehidupan ini</p>
+          <p>Setiap senyummu adalah hadiah</p>
+          <p>Yang tak ternilai harganya</p>
+          <p>Setiap pelukanmu adalah rumah</p>
+          <p>Tempat aku merasa aman</p>
+
+          <p class="verse-title">[ CHORUS ]</p>
+          <p>Paul, oh Paul</p>
+          <p>Namamu seperti melodi indah</p>
+          <p>Yang terus bergema di jiwaku</p>
+          <p>Paul, oh Paul</p>
+          <p>Kau adalah cahaya dalam gelap</p>
+          <p>Yang selalu membimbingku pulang</p>
+          <p>Ke tempat di mana hati ini tenang</p>
+          <p>Bersama kenangan tentangmu</p>
+
+          <p class="verse-title">[ VERSE 5 ]</p>
+          <p>Dalam setiap langkah perjalananku</p>
+          <p>Kau adalah kompas yang menunjuk arah</p>
+          <p>Paul, tanpamu aku akan tersesat</p>
+          <p>Di lautan kehidupan yang luas</p>
+          <p>Kau adalah mercusuar yang berdiri tegak</p>
+          <p>Menerangi jalan para pelaut</p>
+          <p>Yang mencari arti dari kehidupan</p>
+          <p>Dan menemukan jawaban dalam dirimu</p>
+
+          <p class="verse-title">[ BRIDGE 2 ]</p>
+          <p>Jika aku bisa melukis</p>
+          <p>Aku akan lukis wajahmu</p>
+          <p>Di setiap kanvas yang ada</p>
+          <p>Agar dunia tahu betapa indahnya</p>
+          <p>Jika aku bisa bernyanyi</p>
+          <p>Aku akan nyanyikan namamu</p>
+          <p>Dalam setiap nada yang tercipta</p>
+          <p>Agar semesta mendengar keagunganmu</p>
+
+          <p class="verse-title">[ CHORUS ]</p>
+          <p>Paul, oh Paul</p>
+          <p>Namamu seperti melodi indah</p>
+          <p>Yang terus bergema di jiwaku</p>
+          <p>Paul, oh Paul</p>
+          <p>Kau adalah cahaya dalam gelap</p>
+          <p>Yang selalu membimbingku pulang</p>
+          <p>Ke tempat di mana hati ini tenang</p>
+          <p>Bersama kenangan tentangmu</p>
+
+          <p class="verse-title">[ VERSE 6 ]</p>
+          <p>Musim berganti dari semi ke gugur</p>
+          <p>Tapi perasaanku tetap sama</p>
+          <p>Paul, kau adalah konstanta</p>
+          <p>Dalam persamaan hidupku yang rumit</p>
+          <p>Seperti matahari yang selalu terbit</p>
+          <p>Kau selalu ada di sana</p>
+          <p>Memberikan kehangatan dan harapan</p>
+          <p>Untuk hari yang lebih baik</p>
+
+          <p class="verse-title">[ OUTRO ]</p>
+          <p>Paul, terima kasih untuk segalanya</p>
+          <p>Untuk setiap momen yang kita lalui</p>
+          <p>Untuk setiap tawa dan air mata</p>
+          <p>Yang membuat kita semakin kuat</p>
+          <p>Namamu akan selalu terukir</p>
+          <p>Di dalam relung hati yang terdalam</p>
+          <p>Paul, oh Paul</p>
+          <p>Kau adalah legenda dalam hidupku</p>
+          <p>Yang tak akan pernah terlupakan</p>
+          <p>Selamanya...</p>
+
+          <p class="verse-title">[ END ]</p>
+          <p>🎵 Paul 🎵</p>
+        </div>
+      </div>
+      <div class="gradient-overlay-bottom"></div>
+    </div>
+  </div>
+
+  <script>
+    // Create animated particles
+    const particlesContainer = document.getElementById('particles');
+    for (let i = 0; i < 30; i++) {
+      const particle = document.createElement('div');
+      particle.className = 'particle';
+      const size = Math.random() * 60 + 20;
+      particle.style.width = size + 'px';
+      particle.style.height = size + 'px';
+      particle.style.left = Math.random() * 100 + '%';
+      particle.style.animationDelay = Math.random() * 15 + 's';
+      particle.style.animationDuration = (Math.random() * 10 + 10) + 's';
+      particlesContainer.appendChild(particle);
+    }
+
+    // Music player functionality
+    const playBtn = document.getElementById('playBtn');
+    const lyrics = document.getElementById('lyrics');
+    const progressFill = document.getElementById('progressFill');
+    const timeDisplay = document.getElementById('timeDisplay');
+    
+    let isPlaying = false;
+    let startTime = null;
+    let pausedTime = 0;
+    const totalDuration = 600; // 10 minutes in seconds
+    let animationFrame;
+
+    function formatTime(seconds) {
+      const mins = Math.floor(seconds / 60);
+      const secs = Math.floor(seconds % 60);
+      return `${mins}:${secs.toString().padStart(2, '0')}`;
+    }
+
+    function updateProgress() {
+      if (!isPlaying) return;
+      
+      const currentTime = Date.now();
+      const elapsed = (currentTime - startTime) / 1000 + pausedTime;
+      
+      if (elapsed >= totalDuration) {
+        // Reset when finished
+        pausedTime = 0;
+        startTime = Date.now();
+      }
+      
+      const progress = (elapsed % totalDuration) / totalDuration * 100;
+      progressFill.style.width = progress + '%';
+      timeDisplay.textContent = `${formatTime(elapsed % totalDuration)} / ${formatTime(totalDuration)}`;
+      
+      animationFrame = requestAnimationFrame(updateProgress);
+    }
+
+    playBtn.addEventListener('click', () => {
+      isPlaying = !isPlaying;
+      
+      if (isPlaying) {
+        playBtn.textContent = '⏸';
+        lyrics.classList.remove('paused');
+        
+        if (startTime === null) {
+          startTime = Date.now();
+        } else {
+          startTime = Date.now() - (pausedTime * 1000);
+        }
+        
+        updateProgress();
+      } else {
+        playBtn.textContent = '▶';
+        lyrics.classList.add('paused');
+        
+        const currentTime = Date.now();
+        pausedTime = (currentTime - startTime) / 1000 + pausedTime;
+        
+        cancelAnimationFrame(animationFrame);
+      }
+    });
+
+    // Auto-start after 1 second
+    setTimeout(() => {
+      playBtn.click();
+    }, 1000);
+
+    // Highlight current lyrics (simple simulation)
+    const lyricsParagraphs = document.querySelectorAll('.lyrics p:not(.verse-title)');
+    let currentIndex = 0;
+    
+    setInterval(() => {
+      if (!isPlaying) return;
+      
+      lyricsParagraphs.forEach(p => p.classList.remove('highlight'));
+      
+      if (currentIndex < lyricsParagraphs.length) {
+        lyricsParagraphs[currentIndex].classList.add('highlight');
+        currentIndex++;
+      } else {
+        currentIndex = 0;
+      }
+    }, 3000); // Change highlighted lyric every 3 seconds
+  </script>
+</body>
+</html>
